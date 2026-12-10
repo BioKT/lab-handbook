@@ -1,0 +1,248 @@
+# BIOKT Lab Handbook, Chapter 4: Working with AI Agents
+
+**Status:** DRAFT, pending approval · **Last revised:** 2026-12-10
+
+---
+
+## 1. Why this chapter exists
+
+Coding agents (Claude Code, Codex, Antigravity and the like) no longer suggest code: they
+run commands, write files and submit jobs. In our field, where much of the
+craft is scripting, that changes what a day's work looks like. The limiting
+factor is no longer execution but **judgment**: knowing what to ask, what the
+answer should look like, and when it is wrong.
+
+The danger is not that an agent fails spectacularly; visible failures are
+easy. The danger is that **you do not learn enough as it succeeds**: output that looks right,
+uses the right words and hides a silent error, produced by someone who can no
+longer tell. An agent can generate inputs for months of trajectories in seconds.
+But nobody can review the amount of output that is being produced.
+
+So this chapter has one principle and a short list of rules. **The rules are
+not optional.** They apply to everyone in the group, at every career stage, on
+every machine, and to every agent, not only Claude.
+
+> **The principle.** *Never let an agent generate more than you can
+> understand.* No calculation is run until you can say what it computes, why,
+> what a correct result looks like, and how you would notice a wrong one.
+
+---
+
+## 2. The rules
+
+### A. Responsibility
+
+1. **You are the author.** Everything an agent writes or runs on your behalf
+   is yours. You sign it, you defend it in group meeting and to referees.
+   "The agent did it" is never an explanation.
+2. **Start with what you already know how to do.** Use agents first on tasks
+   you could do by hand, so you can tell when they get it right and when they
+   do not. When you use an agent to learn a new method, tell your supervisor
+   and first reproduce a known result (a tutorial or a published case)
+   before applying it to your own system.
+3. **Agents produce drafts. Validation is always yours.** Agents are
+   confidently wrong in exactly the places where you know least: rare force
+   field combinations, unusual collective variables, edge cases of your system.
+
+### B. Before any calculation: the shield
+
+No job, local or on a cluster, is launched until all of these hold.
+
+4. **Write the pre-flight note.** In the project `LABNOTEBOOK.md` or README,
+   in your own words: the question, the system, the method, the expected
+   outcome (at least the order of magnitude), the cost in core- or GPU-hours,
+   and how you will know it failed. If you cannot write it, you are not ready
+   to run.
+5. **Pilot before campaign.** Run the smallest calculation that tests the
+   protocol (one replica, one window, a short run) and inspect it fully before
+   scaling up.
+6. **Campaigns need a human sign-off.** A new system, a new method, or any
+   batch above the agreed size *(threshold to be agreed, see §6)* is discussed
+   with your supervisor before submission. For larger campaigns, also run the
+   plan through `/council plan` (§4) and bring its report.
+7. **Check the inputs where they will run.** Use `/sim-paths` before
+   submitting to a remote machine.
+
+### C. While the agent works
+
+8. **The agent proposes, you decide what matters.** Routine work inside
+   the project (reading files, editing scripts, running quick analyses) can
+   go ahead without asking each time. You approve anything that submits
+   jobs, deletes or overwrites files, touches `data/` or acts outside the
+   project. Never switch permission prompts off entirely on shared
+   machines. Agents never submit to the HPC clusters (agamede, hyperion)
+   unattended.
+9. **Ask, do not improvise.** Ambiguous parameters (force field, water model,
+   protonation, box, ions, cutoffs) are decided by you, not defaulted by the
+   agent. Your `CLAUDE.md` or `AGENTS.md` must say so (§3).
+10. **Validate every stage before the next.** After minimisation,
+    equilibration and production, look at energy, temperature, pressure,
+    density and RMSD yourself. Never assume a previous step succeeded:
+    check exit codes, logs and output files ([Chapter 3, §7](03_md_checklist.md)).
+11. **Warnings are blockers.** GROMACS/AMBER notes and warnings are
+    understood and resolved, never suppressed (`-maxwarn` only with a written
+    reason your supervisor has seen).
+
+### D. Code and record
+
+12. **Understand the code that makes your numbers.** You need not read every
+    line an agent writes, but you must read, and be able to explain, the
+    parts that decide the science: atom selections, units, parameters,
+    averaging, error estimates, anything that ends up in a figure or table.
+    Check the rest by its behaviour: run it on a case whose answer you
+    already know (a reference trajectory, a published value, a hand
+    calculation). Code you can neither explain nor test produces no results.
+13. **Everything goes in git**, following
+    [Chapter 2](02_project_organisation.md): one well-parameterised script
+    rather than three near-duplicates the agent produced in three sessions.
+14. **Leave a trail.** End each session with `/bitacora` (what was done and
+    decided), record jobs with `/jobs`, and note which agent and model were
+    used for anything that ends up in a paper.
+
+### E. Confidentiality and safety
+
+15. **Peer review is confidential.** Manuscripts and proposals you are
+    reviewing never go into an agent, not even for proofreading.
+16. **Unpublished science stays local.** Do not paste novel sequences,
+    unreleased structures or collaborators' data into a chat. Point the agent
+    to files in the project instead, and only in projects where that is
+    allowed.
+17. **No secrets.** Passwords, SSH keys and tokens are never typed into, or
+    shown to, an agent.
+
+### F. Writing and authorship
+
+18. **You write the science.** Claims, interpretation and conclusions are
+    yours. Agents may proofread, restructure and check consistency, and may
+    draft descriptive text taken from your files: simulation details,
+    methods paragraphs and SI tables of parameters. Check every value in
+    such a draft against the actual input and log files.
+19. **Verify every reference.** Every citation is checked against the
+    actual record, never against the model's memory: that it exists with
+    that DOI, authors and year, and that it says what is claimed. An agent
+    can do this for you through a literature connector (MCP) such as PubMed,
+    bioRxiv or Crossref. Read yourself the papers your argument rests on.
+    An unverified reference is a fabricated one.
+20. **Disclose.** State the use of AI tools as the journal or funder
+    requires, and in theses as the doctoral school requires.
+
+---
+
+## 3. Getting set up
+
+1. Install [Claude Code](https://claude.com/claude-code) on the machines you
+   work on (Chapter 1 lists them).
+2. Install the group skills from
+   [BioKT/Skills-BIOKT](https://github.com/BioKT/Skills-BIOKT)
+   (`git clone`, then `bash install.sh`; `git pull && bash install.sh` to update).
+3. Put the group's scientific standards in your `~/.claude/CLAUDE.md`. This
+   block is the minimum; add your own context below it. For Codex,
+   Antigravity or any other agent, put the same block in the instruction
+   file it reads (`AGENTS.md` in the project root).
+
+```markdown
+## Scientific standards: correctness over speed
+- Ask rather than improvise. If a parameter, topology, force field, cutoff
+  or protocol step is ambiguous, stop and ask. Never pick a default silently.
+- Validate before proceeding. After each major step, report key metrics
+  (energy, temperature, pressure, RMSD) and flag anything suspicious.
+- Never assume a prior step succeeded. Check exit codes, logs and outputs.
+- Prefer known-good protocols. No new flags or workarounds without
+  explaining why and getting confirmation.
+- Surface uncertainty explicitly.
+- Errors and warnings are blockers: understand and resolve them.
+- Propose, then execute: describe each non-trivial step before running it.
+```
+
+The slides from our introductory seminar are in
+[BioKT/claude-biokt-slides](https://github.com/BioKT/claude-biokt-slides).
+
+---
+
+## 4. Our workflows
+
+Each stage points to the skill or repository that implements it. Read the
+skill's `SKILL.md` before first use: it is short and tells you what it will
+ask you.
+
+| Stage | Tool | Where |
+|-------|------|-------|
+| Start a project | `new_simulation_project.sh` | [BioKT/simulation-project-template](https://github.com/BioKT/simulation-project-template) |
+| Stress-test a plan | `/council plan`, `/review-plan` | [Skills-BIOKT](https://github.com/BioKT/Skills-BIOKT) |
+| Set up MD (GROMACS) | `/gmx-prep` + [Chapter 3](03_md_checklist.md) | Skills-BIOKT |
+| Parameterise a ligand | `/amber-parameterize` | Skills-BIOKT |
+| Enhanced sampling | `/plumed-us`, `/plumed-metad`, `/plumed-remd` | Skills-BIOKT |
+| Quantum chemistry | `/dft-homo-lumo` | Skills-BIOKT |
+| Pre-flight and tracking | `/sim-paths`, `/jobs` | Skills-BIOKT |
+| Analysis | Jupyter + MDtraj in `analysis/` | your project repo |
+| Record and resume | `/bitacora`, `/checkpoint`, `/todo` | Skills-BIOKT |
+| Literature | `/tyler` | Skills-BIOKT |
+
+### A typical simulation day
+
+```
+plan ─► /council plan ─► pre-flight note ─► /gmx-prep ─► pilot
+      ─► validate ─► sign-off ─► /sim-paths ─► submit (you) ─► /jobs
+      ─► analyse ─► /bitacora ─► /checkpoint save ─► /clear
+```
+
+The agent drafts inputs and scripts; **you** write the pre-flight note,
+inspect the pilot, get the sign-off and press the button.
+
+---
+
+## 5. Agents in training
+
+Manual fluency comes first. Agent use widens as you show you can evaluate
+the output:
+
+| Stage | Agent use |
+|-------|-----------|
+| BSc / early MSc | **Tutor.** The agent explains concepts, code and errors, and gives hints; you write and debug the scripts yourself. |
+| Late MSc / early PhD | **Co-pilot.** Routine plumbing (setup, plotting, file handling) allowed; the code that computes your results you write, or understand well enough to rewrite. Question what the agent tells you. |
+| Mid–late PhD, postdoc | **Direct and verify.** Full use, within the rules above, with a reviewable trail. |
+
+Three competencies are non-negotiable, whatever agents can do:
+
+- [ ] Reading and debugging unfamiliar code.
+- [ ] Writing a clean script from scratch.
+- [ ] Interpreting a trajectory or an output file by inspection.
+
+Your supervisor decides when you move up a stage.
+
+---
+
+## 6. Open points (remove before publishing)
+
+- Batch-size threshold for rule 6 (e.g. jobs, GPU-hours, or both).
+- Whether the training stages in §5 are adopted as written.
+- Whether agent use is allowed at all in projects under collaboration
+  agreements or NDAs (rule 16).
+- Group or individual subscriptions, and who administers them.
+
+---
+
+## 7. Self-check
+
+### Before you launch anything
+
+- [ ] The pre-flight note is written, in my words.
+- [ ] I know the expected result and what a wrong one would look like.
+- [ ] I ran and inspected a pilot.
+- [ ] My supervisor has seen the plan if it is a new system, a new method or
+      a large batch.
+- [ ] I can explain the code that computes my numbers, and I tested it on a
+      case with a known answer.
+
+### The two-minute test
+
+> **Pick any number you got with an agent's help. Could you explain to
+> your supervisor, without the agent open, how it was computed and why it is
+> believable?**
+
+If not, you generated more than you understood. Stop and catch up before
+running anything else.
+
+---
+
+*BIOKT Lab Handbook, BIOKT group (UPV/EHU – DIPC). Chapter 4.*
