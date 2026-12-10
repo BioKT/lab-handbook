@@ -1,6 +1,6 @@
 # BIOKT Lab Handbook, Chapter 4: Working with AI Agents
 
-**Status:** DRAFT, pending approval · **Last revised:** 2026-12-10
+**Status:** v1 · **Last revised:** 2026-12-10
 
 ---
 
@@ -57,8 +57,8 @@ No job, local or on a cluster, is launched until all of these hold.
    protocol (one replica, one window, a short run) and inspect it fully before
    scaling up.
 6. **Campaigns need a human sign-off.** A new system, a new method, or any
-   batch above the agreed size *(threshold to be agreed, see §6)* is discussed
-   with your supervisor before submission. For larger campaigns, also run the
+   batch larger than you have agreed with your supervisor is discussed
+   with them before submission. For larger campaigns, also run the
    plan through `/council plan` (§4) and bring its report.
 7. **Check the inputs where they will run.** Use `/sim-paths` before
    submitting to a remote machine.
@@ -212,17 +212,7 @@ Your supervisor decides when you move up a stage.
 
 ---
 
-## 6. Open points (remove before publishing)
-
-- Batch-size threshold for rule 6 (e.g. jobs, GPU-hours, or both).
-- Whether the training stages in §5 are adopted as written.
-- Whether agent use is allowed at all in projects under collaboration
-  agreements or NDAs (rule 16).
-- Group or individual subscriptions, and who administers them.
-
----
-
-## 7. Self-check
+## 6. Self-check
 
 ### Before you launch anything
 
