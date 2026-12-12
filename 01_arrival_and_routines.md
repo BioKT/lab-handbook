@@ -1,6 +1,6 @@
 # BIOKT Lab Handbook, Chapter 1: Arrival, Accounts and Group Routines
 
-**Status:** v1 · **Last revised:** 2026-10-10
+**Status:** v1 · **Last revised:** 2026-12-12
 
 ---
 
@@ -247,8 +247,7 @@ Slack is the group's always-on channel between meetings. Use it for:
 
 - quick questions to the PI or to anyone else in the group;
 - sharing a figure or a result you want an opinion on without waiting for the
-  next meeting;
-- practical coordination: machines, queues, who is using which GPU.
+  next meeting.
 
 Ask early. A question that takes someone else two minutes to answer can cost
 you two days of searching on your own. Nobody in the group thinks less of a
