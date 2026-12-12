@@ -1,6 +1,6 @@
 # BIOKT Lab Handbook, Chapter 4: Working with AI Agents
 
-**Status:** v1 · **Last revised:** 2026-12-10
+**Status:** v1 · **Last revised:** 2026-12-12
 
 ---
 
@@ -52,7 +52,11 @@ No job, local or on a cluster, is launched until all of these hold.
    in your own words: the question, the system, the method, the expected
    outcome (at least the order of magnitude), the cost in core- or GPU-hours,
    and how you will know it failed. If you cannot write it, you are not ready
-   to run.
+   to run. `/preflight` asks the questions one at a time and records your
+   answers word for word; it never suggests them. One note can cover a whole
+   campaign, as long as it says which runs it covers and how many at most.
+   With the group hook installed (§3), the agent cannot launch a job that no
+   open note covers.
 5. **Pilot before campaign.** Run the smallest calculation that tests the
    protocol (one replica, one window, a short run) and inspect it fully before
    scaling up.
@@ -154,6 +158,25 @@ No job, local or on a cluster, is launched until all of these hold.
 - Propose, then execute: describe each non-trivial step before running it.
 ```
 
+4. Install the pre-flight hook. Add this to `~/.claude/settings.json` on
+   every machine where an agent may launch jobs:
+
+```json
+"hooks": {
+  "PreToolUse": [
+    { "matcher": "Bash",
+      "hooks": [ { "type": "command", "timeout": 10,
+        "command": "python3 ~/.claude/skills/preflight/hooks/preflight_gate.py" } ] }
+  ]
+}
+```
+
+   Before the agent runs `sbatch`, `mdrun`, `pmemd` or a QM code, the hook
+   reads the project's `LABNOTEBOOK.md` and `JOBS.md`. No open pre-flight note:
+   the launch is blocked. Every open note has used up its runs: you are asked.
+   It never approves anything on its own, and it does not see jobs you start
+   yourself in a terminal (rule 4 still applies to those).
+
 The slides from our introductory seminar are in
 [BioKT/claude-biokt-slides](https://github.com/BioKT/claude-biokt-slides).
 
@@ -173,7 +196,8 @@ ask you.
 | Parameterise a ligand | `/amber-parameterize` | Skills-BIOKT |
 | Enhanced sampling | `/plumed-us`, `/plumed-metad`, `/plumed-remd` | Skills-BIOKT |
 | Quantum chemistry | `/dft-homo-lumo` | Skills-BIOKT |
-| Pre-flight and tracking | `/sim-paths`, `/jobs` | Skills-BIOKT |
+| Pre-flight note | `/preflight`, `/preflight check` + the launch hook (§3) | Skills-BIOKT |
+| Paths and tracking | `/sim-paths`, `/jobs` | Skills-BIOKT |
 | Analysis | Jupyter + MDtraj in `analysis/` | your project repo |
 | Record and resume | `/bitacora`, `/checkpoint`, `/todo` | Skills-BIOKT |
 | Literature | `/tyler` | Skills-BIOKT |
@@ -181,12 +205,13 @@ ask you.
 ### A typical simulation day
 
 ```
-plan ─► /council plan ─► pre-flight note ─► /gmx-prep ─► pilot
+plan ─► /council plan ─► /preflight ─► /gmx-prep ─► pilot
       ─► validate ─► sign-off ─► /sim-paths ─► submit (you) ─► /jobs
       ─► analyse ─► /bitacora ─► /checkpoint save ─► /clear
 ```
 
-The agent drafts inputs and scripts; **you** write the pre-flight note,
+The agent drafts inputs and scripts; **you** write the pre-flight note
+(`/preflight` asks, you answer),
 inspect the pilot, get the sign-off and press the button.
 
 ---
@@ -216,7 +241,8 @@ Your supervisor decides when you move up a stage.
 
 ### Before you launch anything
 
-- [ ] The pre-flight note is written, in my words.
+- [ ] The pre-flight note is written, in my words, and this run is inside
+      the runs it covers.
 - [ ] I know the expected result and what a wrong one would look like.
 - [ ] I ran and inspected a pilot.
 - [ ] My supervisor has seen the plan if it is a new system, a new method or
