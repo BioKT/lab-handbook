@@ -1,6 +1,6 @@
 # BIOKT Lab Handbook, Chapter 4: Working with AI Agents
 
-**Status:** v1 · **Last revised:** 2026-12-12
+**Status:** v1 · **Last revised:** 2026-12-14
 
 ---
 
@@ -176,6 +176,26 @@ No job, local or on a cluster, is launched until all of these hold.
    the launch is blocked. Every open note has used up its runs: you are asked.
    It never approves anything on its own, and it does not see jobs you start
    yourself in a terminal (rule 4 still applies to those).
+
+### Where you run it
+
+The same agent runs in several places. On one machine, the terminal, the
+desktop app's Code tab and the editor extensions all read the same
+`~/.claude/`, so your standards, permissions, skills and hooks apply in all
+of them. Two places do not carry that setup.
+
+| Where | Use it for | Our setup applies? |
+|-------|------------|--------------------|
+| Terminal (`claude`) | Everything; the only option on rubisco, villin, insulin and calmodulin, over SSH | Yes |
+| Desktop app, Code tab | Your Mac or laptop: diffs before you accept, task list, browser pane | Yes, same `~/.claude/` |
+| VS Code, JetBrains | Inside your editor | Yes, same `~/.claude/` |
+| Mobile, Remote Control | Checking on and steering a session that runs on your own machine | Yes, it is your session |
+| Web (claude.ai/code) | Cloud sessions that keep running with the laptop closed | **No**: Anthropic's machine, a copy of the GitHub repository; no `data/`, no access to our machines, no personal skills, deny rules or pre-flight hook |
+| Claude app (chat) | Literature (PubMed and bioRxiv connectors), writing, documents | **No**: it does not read `CLAUDE.md`; rules 15 and 16 apply |
+
+**Cloud sessions are for code repositories only** (Skills-BIOKT, an analysis
+package). Never use them for simulation projects, unpublished data, or
+manuscripts and proposals under review.
 
 The slides from our introductory seminar are in
 [BioKT/claude-biokt-slides](https://github.com/BioKT/claude-biokt-slides).
