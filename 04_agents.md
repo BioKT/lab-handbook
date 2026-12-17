@@ -224,11 +224,23 @@ ask you.
 
 ### A typical simulation day
 
-```
-plan ─► /council plan ─► /preflight ─► /gmx-prep ─► pilot
-      ─► validate ─► sign-off ─► /sim-paths ─► submit (you) ─► /jobs
-      ─► analyse ─► /bitacora ─► /checkpoint save ─► /clear
-```
+Every session has the same frame, whatever you do inside it:
+
+<img src="figures/session_frame.svg" alt="Every session opens with /checkpoint load and /jobs, alternates between planning and acting while /todo captures tasks, and closes with /bitacora, /checkpoint save and /clear" width="100%">
+
+*Figure 1. The frame of a session.*
+
+Open by reading where you left off and what is running. Close by
+recording what was done and where to pick up. What happens in between
+changes from day to day; the frame does not.
+
+### Preparing and submitting a campaign
+
+When the work of the day is a new calculation, it follows this path:
+
+<img src="figures/campaign_pipeline.svg" alt="Plan, /council plan, /preflight, /gmx-prep, pilot, validate, sign-off, /sim-paths, submit, /jobs" width="100%">
+
+*Figure 2. Preparing and submitting a campaign.*
 
 The agent drafts inputs and scripts; **you** write the pre-flight note
 (`/preflight` asks, you answer),
