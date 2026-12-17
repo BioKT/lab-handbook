@@ -86,48 +86,54 @@ No job, local or on a cluster, is launched until all of these hold.
 11. **Warnings are blockers.** GROMACS/AMBER notes and warnings are
     understood and resolved, never suppressed (`-maxwarn` only with a written
     reason your supervisor has seen).
+12. **Keep the context clean.** The agent sees only what is in its context:
+    its instructions, the conversation, every file it read and every output
+    it got, dead ends included. As a session grows its attention dilutes, and
+    old mistakes keep steering its answers. One task per session; at a task
+    boundary, save (`/bitacora`, `/checkpoint save`) and `/clear`. Do not
+    wait for a crisis (§4).
 
 ### D. Code and record
 
-12. **Understand the code that makes your numbers.** You need not read every
+13. **Understand the code that makes your numbers.** You need not read every
     line an agent writes, but you must read, and be able to explain, the
     parts that decide the science: atom selections, units, parameters,
     averaging, error estimates, anything that ends up in a figure or table.
     Check the rest by its behaviour: run it on a case whose answer you
     already know (a reference trajectory, a published value, a hand
     calculation). Code you can neither explain nor test produces no results.
-13. **Everything goes in git**, following
+14. **Everything goes in git**, following
     [Chapter 2](02_project_organisation.md): one well-parameterised script
     rather than three near-duplicates the agent produced in three sessions.
-14. **Leave a trail.** End each session with `/bitacora` (what was done and
+15. **Leave a trail.** End each session with `/bitacora` (what was done and
     decided), record jobs with `/jobs`, and note which agent and model were
     used for anything that ends up in a paper.
 
 ### E. Confidentiality and safety
 
-15. **Peer review is confidential.** Manuscripts and proposals you are
+16. **Peer review is confidential.** Manuscripts and proposals you are
     reviewing never go into an agent, not even for proofreading.
-16. **Unpublished science stays local.** Do not paste novel sequences,
+17. **Unpublished science stays local.** Do not paste novel sequences,
     unreleased structures or collaborators' data into a chat. Point the agent
     to files in the project instead, and only in projects where that is
     allowed.
-17. **No secrets.** Passwords, SSH keys and tokens are never typed into, or
+18. **No secrets.** Passwords, SSH keys and tokens are never typed into, or
     shown to, an agent.
 
 ### F. Writing and authorship
 
-18. **You write the science.** Claims, interpretation and conclusions are
+19. **You write the science.** Claims, interpretation and conclusions are
     yours. Agents may proofread, restructure and check consistency, and may
     draft descriptive text taken from your files: simulation details,
     methods paragraphs and SI tables of parameters. Check every value in
     such a draft against the actual input and log files.
-19. **Verify every reference.** Every citation is checked against the
+20. **Verify every reference.** Every citation is checked against the
     actual record, never against the model's memory: that it exists with
     that DOI, authors and year, and that it says what is claimed. An agent
     can do this for you through a literature connector (MCP) such as PubMed,
     bioRxiv or Crossref. Read yourself the papers your argument rests on.
     An unverified reference is a fabricated one.
-20. **Disclose.** State the use of AI tools as the journal or funder
+21. **Disclose.** State the use of AI tools as the journal or funder
     requires, and in theses as the doctoral school requires.
 
 ---
@@ -191,7 +197,7 @@ of them. Two places do not carry that setup.
 | VS Code, JetBrains | Inside your editor | Yes, same `~/.claude/` |
 | Mobile, Remote Control | Checking on and steering a session that runs on your own machine | Yes, it is your session |
 | Web (claude.ai/code) | Cloud sessions that keep running with the laptop closed | **No**: Anthropic's machine, a copy of the GitHub repository; no `data/`, no access to our machines, no personal skills, deny rules or pre-flight hook |
-| Claude app (chat) | Literature (PubMed and bioRxiv connectors), writing, documents | **No**: it does not read `CLAUDE.md`; rules 15 and 16 apply |
+| Claude app (chat) | Literature (PubMed and bioRxiv connectors), writing, documents | **No**: it does not read `CLAUDE.md`; rules 16 and 17 apply |
 
 **Cloud sessions are for code repositories only** (Skills-BIOKT, an analysis
 package). Never use them for simulation projects, unpublished data, or
@@ -222,13 +228,33 @@ ask you.
 | Record and resume | `/bitacora`, `/checkpoint`, `/todo` | Skills-BIOKT |
 | Literature | `/tyler` | Skills-BIOKT |
 
+### Managing context
+
+Context is everything the agent can see right now: its instructions,
+`CLAUDE.md`, the skills it loaded, the conversation, every file it read and
+every output it got. It is finite, and the more it fills, the worse the agent
+attends to any one part of it. A longer session is not a better one.
+
+<img src="figures/context_window.svg" alt="Two context windows: at the start of a session most of the window is free; two hours later it is filled with conversation, files read, tool outputs and dead ends. Below, four habits: one task per session, save then /clear, /compact with a hint, /rewind" width="100%">
+
+*Figure 1. The context window at the start of a session and two hours
+later. `/context` shows your own.*
+
+Break at task boundaries, not in the middle of a crisis. Before `/clear`,
+write down what matters: `/checkpoint save` records where you are, and the
+next session starts from it. `/compact <hint>` carries on with a summary;
+the hint says what must survive (the mdp choices, the topology decisions,
+the job IDs). `/rewind` (`Esc Esc`) takes the conversation back to before a
+wrong turn, but it does not undo edits made from the shell: git is your
+undo for those.
+
 ### A typical simulation day
 
 Every session has the same frame, whatever you do inside it:
 
 <img src="figures/session_frame.svg" alt="Every session opens with /checkpoint load and /jobs, alternates between planning and acting while /todo captures tasks, and closes with /bitacora, /checkpoint save and /clear" width="100%">
 
-*Figure 1. The frame of a session.*
+*Figure 2. The frame of a session.*
 
 Open by reading where you left off and what is running. Close by
 recording what was done and where to pick up. What happens in between
@@ -240,7 +266,7 @@ When the work of the day is a new calculation, it follows this path:
 
 <img src="figures/campaign_pipeline.svg" alt="Plan, /council plan, /preflight, /gmx-prep, pilot, validate, sign-off, /sim-paths, submit, /jobs" width="100%">
 
-*Figure 2. Preparing and submitting a campaign.*
+*Figure 3. Preparing and submitting a campaign.*
 
 The agent drafts inputs and scripts; **you** write the pre-flight note
 (`/preflight` asks, you answer),
