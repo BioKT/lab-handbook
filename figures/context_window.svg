@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Context: everything the agent can see right now</title>
+  <defs>
+    <style>
+      .row  { font-size: 14.5px; font-weight: 700; fill: #1f2937; }
+      .note { font-size: 12.5px; fill: #475569; }
+      .seg  { font-size: 13px; text-anchor: middle; }
+      .cmd  { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-weight: 600; }
+      .ct   { font-size: 14px; font-weight: 700; fill: #1f2937; }
+      .cs   { font-size: 12.5px; fill: #475569; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="340" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- Row 1: start of a session -->
+  <text x="30" y="38" class="row">Start of a session</text>
+  <text x="870" y="38" text-anchor="end" class="note">fixed costs and your request; most of the window is free</text>
+  <rect x="30"  y="50" width="110" height="44" rx="4" fill="#2d6a6e"/>
+  <text x="85"  y="77" class="seg" fill="#ffffff">System &amp; tools</text>
+  <rect x="143" y="50" width="90"  height="44" rx="4" fill="#a7c9c7"/>
+  <text x="188" y="77" class="seg cmd" fill="#1f2937">CLAUDE.md</text>
+  <rect x="236" y="50" width="60"  height="44" rx="4" fill="#d3e4e2"/>
+  <text x="266" y="77" class="seg" fill="#1f2937">Skills</text>
+  <rect x="299" y="50" width="110" height="44" rx="4" fill="#ecd3c5"/>
+  <text x="354" y="77" class="seg" fill="#1f2937">Your request</text>
+  <rect x="412" y="50" width="458" height="44" rx="4" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="641" y="77" class="seg" fill="#475569">Free: room to think</text>
+
+  <!-- Row 2: two hours later -->
+  <text x="30" y="128" class="row">Two hours later, same session</text>
+  <text x="870" y="128" text-anchor="end" class="note">attention diluted; old dead ends still steer the answers</text>
+  <rect x="30"  y="140" width="110" height="44" rx="4" fill="#2d6a6e"/>
+  <text x="85"  y="167" class="seg" fill="#ffffff">System &amp; tools</text>
+  <rect x="143" y="140" width="90"  height="44" rx="4" fill="#a7c9c7"/>
+  <text x="188" y="167" class="seg cmd" fill="#1f2937">CLAUDE.md</text>
+  <rect x="236" y="140" width="60"  height="44" rx="4" fill="#d3e4e2"/>
+  <text x="266" y="167" class="seg" fill="#1f2937">Skills</text>
+  <rect x="299" y="140" width="115" height="44" rx="4" fill="#ecd3c5"/>
+  <text x="356" y="167" class="seg" fill="#1f2937">Conversation</text>
+  <rect x="417" y="140" width="100" height="44" rx="4" fill="#dfa88a"/>
+  <text x="467" y="167" class="seg" fill="#1f2937">Files read</text>
+  <rect x="520" y="140" width="190" height="44" rx="4" fill="#b5532d"/>
+  <text x="615" y="167" class="seg" fill="#ffffff">Tool outputs</text>
+  <rect x="713" y="140" width="100" height="44" rx="4" fill="#4a453d"/>
+  <text x="763" y="167" class="seg" fill="#ffffff">Dead ends</text>
+  <rect x="816" y="140" width="54"  height="44" rx="4" fill="none" stroke="#94a3b8" stroke-dasharray="5 4"/>
+  <text x="843" y="167" class="seg" fill="#475569">Free</text>
+
+  <text x="30" y="212" class="note">Type <tspan class="cmd" fill="#1f2937">/context</tspan> to see your own window, chunk by chunk.</text>
+
+  <!-- What to do -->
+  <rect x="30"  y="232" width="199" height="84" rx="10" fill="#f5f1e8"/>
+  <text x="46"  y="258" class="ct">One task per session</text>
+  <text x="46"  y="280" class="cs">Break at task boundaries,</text>
+  <text x="46"  y="298" class="cs">not mid-crisis.</text>
+
+  <rect x="243" y="232" width="199" height="84" rx="10" fill="#f5f1e8"/>
+  <text x="259" y="258" class="ct">Save, then <tspan class="cmd">/clear</tspan></text>
+  <text x="259" y="280" class="cs">Write decisions to a file;</text>
+  <text x="259" y="298" class="cs">start fresh.</text>
+
+  <rect x="456" y="232" width="199" height="84" rx="10" fill="#f5f1e8"/>
+  <text x="472" y="258" class="ct cmd">/compact &lt;hint&gt;</text>
+  <text x="472" y="280" class="cs">Summarise what matters</text>
+  <text x="472" y="298" class="cs">and carry on.</text>
+
+  <rect x="669" y="232" width="201" height="84" rx="10" fill="#f5f1e8"/>
+  <text x="685" y="258" class="ct"><tspan class="cmd">/rewind</tspan> · Esc Esc</text>
+  <text x="685" y="280" class="cs">Back to before the</text>
+  <text x="685" y="298" class="cs">wrong turn.</text>
+</svg>
