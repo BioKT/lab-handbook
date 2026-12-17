@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 310" font-family="-apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+  <title>Preparing and submitting a campaign</title>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#64748b"/>
+    </marker>
+    <style>
+      .cmd { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 14.5px; font-weight: 600; }
+      .lbl { font-size: 14.5px; font-weight: 600; }
+      .sub { font-size: 12px; fill: #475569; }
+      .ag  { fill: #eef2ff; stroke: #6366f1; stroke-width: 1.5; }
+      .you { fill: #fef3c7; stroke: #d97706; stroke-width: 2; }
+      .tog { fill: #f1f5f9; stroke: #94a3b8; stroke-width: 1.5; }
+      .ln  { stroke: #64748b; stroke-width: 1.8; fill: none; }
+      .leg { font-size: 12.5px; fill: #334155; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="900" height="310" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- Row 1 -->
+  <rect x="36"  y="40" width="140" height="58" rx="10" class="tog"/>
+  <text x="106" y="65" text-anchor="middle" class="lbl" fill="#334155">plan</text>
+  <text x="106" y="84" text-anchor="middle" class="sub">the question</text>
+
+  <rect x="208" y="40" width="140" height="58" rx="10" class="ag"/>
+  <text x="278" y="65" text-anchor="middle" class="cmd" fill="#3730a3">/council plan</text>
+  <text x="278" y="84" text-anchor="middle" class="sub">stress-test it</text>
+
+  <rect x="380" y="40" width="140" height="58" rx="10" class="you"/>
+  <text x="450" y="65" text-anchor="middle" class="cmd" fill="#92400e">/preflight</text>
+  <text x="450" y="84" text-anchor="middle" class="sub">your pre-flight note</text>
+
+  <rect x="552" y="40" width="140" height="58" rx="10" class="ag"/>
+  <text x="622" y="65" text-anchor="middle" class="cmd" fill="#3730a3">/gmx-prep</text>
+  <text x="622" y="84" text-anchor="middle" class="sub">draft the inputs</text>
+
+  <rect x="724" y="40" width="140" height="58" rx="10" class="ag"/>
+  <text x="794" y="65" text-anchor="middle" class="lbl" fill="#3730a3">pilot</text>
+  <text x="794" y="84" text-anchor="middle" class="sub">smallest test run</text>
+
+  <line x1="178" y1="69" x2="205" y2="69" class="ln" marker-end="url(#arr)"/>
+  <line x1="350" y1="69" x2="377" y2="69" class="ln" marker-end="url(#arr)"/>
+  <line x1="522" y1="69" x2="549" y2="69" class="ln" marker-end="url(#arr)"/>
+  <line x1="694" y1="69" x2="721" y2="69" class="ln" marker-end="url(#arr)"/>
+
+  <!-- wrap from pilot to validate -->
+  <path d="M 794 100 L 794 125 Q 794 133 786 133 L 114 133 Q 106 133 106 141 L 106 161" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Row 2 -->
+  <rect x="36"  y="164" width="140" height="58" rx="10" class="you"/>
+  <text x="106" y="189" text-anchor="middle" class="lbl" fill="#92400e">validate</text>
+  <text x="106" y="208" text-anchor="middle" class="sub">inspect the pilot</text>
+
+  <rect x="208" y="164" width="140" height="58" rx="10" class="you"/>
+  <text x="278" y="189" text-anchor="middle" class="lbl" fill="#92400e">sign-off</text>
+  <text x="278" y="208" text-anchor="middle" class="sub">with your supervisor</text>
+
+  <rect x="380" y="164" width="140" height="58" rx="10" class="ag"/>
+  <text x="450" y="189" text-anchor="middle" class="cmd" fill="#3730a3">/sim-paths</text>
+  <text x="450" y="208" text-anchor="middle" class="sub">check where it runs</text>
+
+  <rect x="552" y="164" width="140" height="58" rx="10" class="you"/>
+  <text x="622" y="189" text-anchor="middle" class="lbl" fill="#92400e">submit</text>
+  <text x="622" y="208" text-anchor="middle" class="sub">you press the button</text>
+
+  <rect x="724" y="164" width="140" height="58" rx="10" class="ag"/>
+  <text x="794" y="189" text-anchor="middle" class="cmd" fill="#3730a3">/jobs</text>
+  <text x="794" y="208" text-anchor="middle" class="sub">record the job</text>
+
+  <line x1="178" y1="193" x2="205" y2="193" class="ln" marker-end="url(#arr)"/>
+  <line x1="350" y1="193" x2="377" y2="193" class="ln" marker-end="url(#arr)"/>
+  <line x1="522" y1="193" x2="549" y2="193" class="ln" marker-end="url(#arr)"/>
+  <line x1="694" y1="193" x2="721" y2="193" class="ln" marker-end="url(#arr)"/>
+
+  <!-- Legend -->
+  <line x1="36" y1="248" x2="864" y2="248" stroke="#e2e8f0"/>
+  <rect x="190" y="266" width="22" height="16" rx="4" class="you"/>
+  <text x="220" y="279" class="leg">you</text>
+  <rect x="300" y="266" width="22" height="16" rx="4" class="ag"/>
+  <text x="330" y="279" class="leg">agent drafts or runs, you check</text>
+  <rect x="560" y="266" width="22" height="16" rx="4" class="tog"/>
+  <text x="590" y="279" class="leg">together</text>
+</svg>
